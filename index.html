@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Șantierul Naval al Evei · Laboratorul de plutire</title>
+<meta name="description" content="Laborator virtual de fizică pentru copii: descoperă de ce lucrurile plutesc sau se scufundă, prin experimente interactive.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ░░ TOP BAR ░░ -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2v6M5 8h14l-2.2 8.5a2 2 0 0 1-1.9 1.5H9.1a2 2 0 0 1-1.9-1.5L5 8Z" stroke="#FFC93C" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 21c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1" stroke="#15A6BC" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </div>
+    <div class="brand__text">
+      <b>Șantierul Naval al Evei</b>
+      <span>Laboratorul de plutire</span>
+    </div>
+  </div>
+  <div class="badges" role="status" aria-label="Insigne de inginer">
+    <div class="badge" data-badge="m1" title="Sortare">🔍</div>
+    <div class="badge" data-badge="m2" title="Densitate">⚖️</div>
+    <div class="badge" data-badge="m3" title="Formă">🛶</div>
+    <div class="badge" data-badge="m4" title="Încărcătură">📦</div>
+    <div class="badge" data-badge="m5" title="Submarin">🤿</div>
+    <div class="badge" data-badge="quiz" title="Test final">🎓</div>
+  </div>
+</header>
+
+<!-- ░░ HERO ░░ -->
+<section class="hero">
+  <div class="hero__card">
+    <div class="hero__eyebrow">Misiunea Inginerului Naval · 8+ ani</div>
+    <h1>Plutește sau se scufundă?</h1>
+    <p>Bun venit în șantier, inginer! Apa ascunde un secret: împinge totul în sus. Fă cele 5 experimente, prinde fiecare insignă și află de ce o corabie uriașă de oțel plutește, dar o monedă mică se duce la fund.</p>
+    <svg class="hero__wave" viewBox="0 0 200 120" aria-hidden="true"><path d="M10 60h180l-22 50H32z" fill="#fff"/><path d="M100 8v52" stroke="#fff" stroke-width="4"/><path d="M0 100c20 0 20-8 40-8s20 8 40 8 20-8 40-8 20 8 40 8 20-8 40-8" stroke="#fff" stroke-width="4" fill="none"/></svg>
+  </div>
+</section>
+
+<!-- ░░ NAV ░░ -->
+<nav class="missions-nav" aria-label="Misiuni">
+  <button class="pill active" data-target="m1" data-go="m1"><span class="pill__n">01</span> Plutește sau se scufundă?</button>
+  <button class="pill" data-target="m2" data-go="m2"><span class="pill__n">02</span> Secretul densității</button>
+  <button class="pill" data-target="m3" data-go="m3"><span class="pill__n">03</span> Secretul formei</button>
+  <button class="pill" data-target="m4" data-go="m4"><span class="pill__n">04</span> Provocarea încărcăturii</button>
+  <button class="pill" data-target="m5" data-go="m5"><span class="pill__n">05</span> Submarinul</button>
+  <button class="pill" data-target="test" data-go="quiz"><span class="pill__n">★</span> Test final</button>
+</nav>
+
+<main>
+
+  <!-- ===== MISIUNEA 1 ===== -->
+  <section class="mission active" id="m1">
+    <div class="mission__head">
+      <div class="mission__eyebrow">Misiunea 01 · Laboratorul de sortare</div>
+      <h2>Plutește sau se scufundă?</h2>
+      <p>Alege un obiect, <b>prezice</b> ce va face, apoi aruncă-l în apă și verifică. Inginerii buni întâi ghicesc, apoi testează!</p>
+    </div>
+    <div class="lab">
+      <div class="stage">
+        <div class="tank" id="m1-tank">
+          <div class="tank__water"><div class="tank__surface"></div></div>
+          <div class="tank__floor"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="card">
+          <h3>🧰 Cutia cu obiecte</h3>
+          <div class="shelf" id="m1-shelf"></div>
+          <div id="m1-predict" style="display:none; margin-top:12px">
+            <p style="font-weight:800; margin:0 0 6px"></p>
+            <div class="predict">
+              <button class="btn btn--float" data-guess="float">Plutește</button>
+              <button class="btn btn--sink" data-guess="sink">Se scufundă</button>
+            </div>
+          </div>
+        </div>
+        <div class="verdict" id="m1-verdict"></div>
+        <div class="tip"><b>Scor predicții:</b> <span id="m1-score">0 / 0</span> · testează 6 obiecte ca să primești insigna 🔍</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MISIUNEA 2 ===== -->
+  <section class="mission" id="m2">
+    <div class="mission__head">
+      <div class="mission__eyebrow">Misiunea 02 · Secretul densității</div>
+      <h2>Greu sau ușor pentru mărimea lui?</h2>
+      <p>Mișcă bara: schimbi cât de „înghesuit” e materialul. Apa are densitatea <b>1,00</b>. Tot ce e sub 1,00 plutește, tot ce e peste se scufundă.</p>
+    </div>
+    <div class="lab">
+      <div class="stage">
+        <div class="tank">
+          <div class="tank__water"><div class="tank__surface"></div></div>
+          <div class="tank__line" style="top:105px"><span>1,00 = apa</span></div>
+          <div class="tank__floor"></div>
+          <div class="block" id="m2-block" style="top:0">1.00</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="card">
+          <h3>🎚️ Reglează densitatea</h3>
+          <div class="slider-wrap">
+            <label>Cât de înghesuit e materialul? <b id="m2-d">1.00</b></label>
+            <input type="range" id="m2-slider" min="10" max="200" value="100">
+          </div>
+          <div class="presets">
+            <button class="preset" data-v="24">Plută 0,24</button>
+            <button class="preset" data-v="80">Lemn 0,80</button>
+            <button class="preset" data-v="92">Gheață 0,92</button>
+            <button class="preset" data-v="100">Apă 1,00</button>
+            <button class="preset" data-v="110">Strugure 1,10</button>
+            <button class="preset" data-v="200">Metal 2,00+</button>
+          </div>
+        </div>
+        <div class="verdict" id="m2-verdict"></div>
+        <div class="tip"><b>Provocare:</b> găsește o densitate care plutește și una care se scufundă ca să prinzi insigna ⚖️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MISIUNEA 3 ===== -->
+  <section class="mission" id="m3">
+    <div class="mission__head">
+      <div class="mission__eyebrow">Misiunea 03 · Secretul formei</div>
+      <h2>Aceeași folie, două soarte</h2>
+      <p>Ai aceeași bucată de folie de aluminiu. Strânsă ghem se scufundă — modelată ca o barcă, plutește. Magie de inginer!</p>
+    </div>
+    <div class="lab">
+      <div class="stage">
+        <div class="tank" id="m3-stage">
+          <div class="tank__water"><div class="tank__surface"></div></div>
+          <div class="tank__floor"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="card">
+          <h3>🔧 Modelează folia</h3>
+          <div class="toggle" role="group" aria-label="Formă">
+            <button data-shape="bila">⚪ Bilă</button>
+            <button data-shape="barca">🛶 Barcă</button>
+          </div>
+          <div class="btn-row" style="margin-top:12px">
+            <button class="btn btn--ghost" id="m3-hole" disabled>🕳️ Fă o gaură în barcă</button>
+          </div>
+        </div>
+        <div class="verdict" id="m3-verdict"></div>
+        <div class="tip"><b>Inginer+:</b> ce crezi că pățește o corabie cu o spărtură în cocă? Încearcă gaura și vezi!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MISIUNEA 4 ===== -->
+  <section class="mission" id="m4">
+    <div class="mission__head">
+      <div class="mission__eyebrow">Misiunea 04 · Provocarea încărcăturii</div>
+      <h2>Cât de multă marfă duci?</h2>
+      <p>Construiește o barcă și încarc-o, cutie cu cutie, până se scufundă. Apoi fă-o mai lată și bate recordul — exact ca un inginer naval.</p>
+    </div>
+    <div class="lab">
+      <div class="stage">
+        <div class="tank" id="m4-stage">
+          <div class="tank__water"><div class="tank__surface"></div></div>
+          <div class="tank__line" style="top:135px"><span>linia de plutire</span></div>
+          <div class="tank__floor"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="card">
+          <h3>🚢 Proiectează & încarcă</h3>
+          <div class="slider-wrap">
+            <label>Lățimea bărcii <b>îngustă ↔ lată</b></label>
+            <input type="range" id="m4-width" min="0" max="100" value="50">
+          </div>
+          <div class="readout" style="margin:10px 0">
+            <div class="gauge"><span>Marfă la bord</span><b id="m4-count">0</b></div>
+            <div class="gauge"><span>Capacitate</span><b id="m4-cap">8</b></div>
+            <div class="gauge"><span>Record</span><b id="m4-record">0</b></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--buoy" id="m4-load">📦 Încarcă o cutie +1</button>
+            <button class="btn btn--ghost" id="m4-reset">↺ Golește barca</button>
+          </div>
+        </div>
+        <div class="verdict" id="m4-verdict"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MISIUNEA 5 ===== -->
+  <section class="mission" id="m5">
+    <div class="mission__head">
+      <div class="mission__eyebrow">Misiunea 05 · Submarinul</div>
+      <h2>Cum urcă și coboară un submarin?</h2>
+      <p>Un submarin își umple rezervoarele cu <b>apă</b> ca să coboare și cu <b>aer</b> ca să urce — exact ca buretele din prima misiune. Încearcă!</p>
+    </div>
+    <div class="lab">
+      <div class="stage">
+        <div class="tank">
+          <div class="tank__water"><div class="tank__surface"></div></div>
+          <div class="tank__floor"></div>
+          <div class="sub" id="m5-sub" style="top:90px" aria-hidden="true">
+            <svg width="130" height="58" viewBox="0 0 130 58">
+              <ellipse cx="62" cy="34" rx="56" ry="20" fill="#FFC93C" stroke="#E9A400" stroke-width="3"/>
+              <rect x="52" y="6" width="20" height="16" rx="4" fill="#FFC93C" stroke="#E9A400" stroke-width="3"/>
+              <line x1="62" y1="6" x2="62" y2="-2" stroke="#E9A400" stroke-width="3"/>
+              <circle cx="44" cy="34" r="6" fill="#cdeef4" stroke="#0E7C8E" stroke-width="2"/>
+              <circle cx="66" cy="34" r="6" fill="#cdeef4" stroke="#0E7C8E" stroke-width="2"/>
+              <path d="M118 24c8 4 8 16 0 20" fill="#FFC93C" stroke="#E9A400" stroke-width="3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="card">
+          <h3>🌊 Rezervoare de balast</h3>
+          <div class="slider-wrap">
+            <label>Mai mult AER ↔ mai multă APĂ</label>
+            <input type="range" id="m5-ballast" min="0" max="100" value="40">
+          </div>
+          <p id="m5-state" style="font-weight:800; margin:10px 0 0"></p>
+        </div>
+        <div class="tip"><b>Provocare:</b> fă submarinul să urce la suprafață ȘI să coboare în adânc pentru insigna 🤿</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEST FINAL ===== -->
+  <section class="mission" id="test">
+    <div class="mission__head">
+      <div class="mission__eyebrow">★ Test final · Biletul de ieșire</div>
+      <h2>Raport de misiune</h2>
+      <p>Trei întrebări scurte. Răspunde și ia ultima insignă 🎓 — apoi îți primești diploma de Inginer Naval.</p>
+    </div>
+    <div class="lab">
+      <div class="stage">
+        <div id="quiz-box"></div>
+      </div>
+      <div class="panel">
+        <div class="cert" id="cert">
+          <div class="seal">🎖️</div>
+          <h3>Diplomă de Inginer Naval</h3>
+          <p>Se acordă lui</p>
+          <div class="name" id="cert-name">Eva</div>
+          <p>pentru curaj, curiozitate și stăpânirea secretului plutirii.</p>
+          <input id="cert-name-input" class="preset" style="margin-top:8px; text-align:center" maxlength="24" aria-label="Numele de pe diplomă">
+          <small id="cert-date"></small>
+          <div class="btn-row" style="justify-content:center; margin-top:14px">
+            <button class="btn btn--primary" id="cert-print">🖨️ Tipărește diploma</button>
+          </div>
+        </div>
+        <div class="tip">Completează toate cele 6 misiuni ca să se deblocheze diploma. Insignele tale apar sus, în bara șantierului.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Construit pentru Eva · inginer naval în formare 🛟</span>
+  <button id="wipe" style="background:none;border:none;color:inherit;cursor:pointer;text-decoration:underline;font:inherit">Reia progresul</button>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
